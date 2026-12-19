@@ -12,4 +12,7 @@
     <string name="temperature_unit" translatable="false">c</string>
     <!-- The temperature now in the other unit too, at the start of the "Feels like" line ("22°C · Feels like 70°"). -->
     <bool name="show_both_units">false</bool>
+    <!-- The weather drawn live behind the page (rain, snow, fog, the sky by time of day), in place of the plain
+         gradient. Off by default: it runs a WebView with canvas animations while the page is on screen. -->
+    <bool name="live_background">false</bool>
 </resources>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
+  #stage canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; opacity: 0; transition: opacity 1.6s ease; }
+  #stage canvas.on { opacity: 1; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script src="effects/sky.js"></script>
+<script src="effects/rain.js"></script>
+<script src="effects/snow.js"></script>
+<script src="effects/fog.js"></script>
+<script src="effects/hail.js"></script>
+<script src="effects/wind.js"></script>
+<script src="effects/sleet.js"></script>
+<script src="live.js"></script>
+</body>
+</html>

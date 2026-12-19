@@ -65,4 +65,5 @@
     <string name="sky_showers">Buien</string>
     <string name="sky_snow_showers">Sneeuwbuien</string>
     <string name="sky_thunderstorm">Onweer</string>
+    <string name="setting_live">Bewegende achtergrond</string>
 </resources>

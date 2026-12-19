@@ -64,8 +64,13 @@ final class Forecast {
         final int aqi;
         final int humidity;
         final int windKmh;
+        /** Where the wind comes from, degrees clockwise from north (for the live background). */
+        final int windFromDeg;
+        /** dawn, day, dusk or night at the place, from today's sunrise and sunset (for the live background). */
+        final String phase;
 
-        Report(double tempC, double feelsC, int code, boolean day, List<Day> days, int aqi, int humidity, int windKmh) {
+        Report(double tempC, double feelsC, int code, boolean day, List<Day> days, int aqi, int humidity, int windKmh,
+                int windFromDeg, String phase) {
             this.tempC = tempC;
             this.feelsC = feelsC;
             this.code = code;
@@ -74,6 +79,8 @@ final class Forecast {
             this.aqi = aqi;
             this.humidity = humidity;
             this.windKmh = windKmh;
+            this.windFromDeg = windFromDeg;
+            this.phase = phase;
         }
     }
 
@@ -123,17 +130,23 @@ final class Forecast {
         // DWD's ICON model: Open-Meteo's default blend called light snow over Ulaanbaatar "overcast" while ICON,
         // and Google, had snow falling.
         JSONObject reply = get("https://api.open-meteo.com/v1/forecast?" + where + "&models=icon_seamless"
-                + "&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,is_day,wind_speed_10m"
-                + "&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days="
+                + "&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,is_day,wind_speed_10m,wind_direction_10m"
+                + "&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset&timezone=auto&forecast_days="
                 + (forecastDays(days) + 1));
         JSONObject current = reply.getJSONObject("current");
         double temp = current.getDouble("temperature_2m");
         double humidity = current.getDouble("relative_humidity_2m");
         int code = snowIfCold(current.getInt("weather_code"), temp, humidity);
+        boolean day = current.getInt("is_day") == 1;
+        JSONObject daily = reply.getJSONObject("daily");
+        JSONArray rise = daily.optJSONArray("sunrise"), set = daily.optJSONArray("sunset");
+        String phase = rise == null || set == null || rise.isNull(0) || set.isNull(0) ? (day ? "day" : "night")
+                : phase(current.optString("time"), rise.getString(0), set.getString(0), day);
         return new Report(temp, current.getDouble("apparent_temperature"),
-                code, current.getInt("is_day") == 1,
-                days(reply.getJSONObject("daily")), aqiOrUnknown(where),
-                (int) Math.round(humidity), (int) Math.round(current.optDouble("wind_speed_10m", 0)));
+                code, day,
+                days(daily), aqiOrUnknown(where),
+                (int) Math.round(humidity), (int) Math.round(current.optDouble("wind_speed_10m", 0)),
+                (int) Math.round(current.optDouble("wind_direction_10m", 0)), phase);
     }
 
     /**
@@ -156,6 +169,28 @@ final class Forecast {
     static double wetBulb(double t, double rh) {
         return t * Math.atan(0.151977 * Math.sqrt(rh + 8.313659)) + Math.atan(t + rh) - Math.atan(rh - 1.676331)
                 + 0.00391838 * Math.pow(rh, 1.5) * Math.atan(0.023101 * rh) - 4.686035;
+    }
+
+    /**
+     * The time of day for the live background: within 45 minutes of sunrise is dawn, of sunset dusk. All three are
+     * the place's local times as Open-Meteo gives them ("2026-12-19T06:48"); a time it can't read falls back to day.
+     */
+    static String phase(String now, String sunrise, String sunset, boolean day) {
+        int n = minuteOfDay(now), r = minuteOfDay(sunrise), s = minuteOfDay(sunset);
+        if (n < 0 || r < 0 || s < 0) return day ? "day" : "night";
+        if (Math.abs(n - r) <= 45) return "dawn";
+        if (Math.abs(n - s) <= 45) return "dusk";
+        return n > r && n < s ? "day" : "night";
+    }
+
+    private static int minuteOfDay(String iso) {
+        int t = iso == null ? -1 : iso.indexOf('T');
+        if (t < 0 || iso.length() < t + 6) return -1;
+        try {
+            return Integer.parseInt(iso.substring(t + 1, t + 3)) * 60 + Integer.parseInt(iso.substring(t + 4, t + 6));
+        } catch (NumberFormatException e) {
+            return -1;
+        }
     }
 
     /** Tomorrow and the days after it; today (index 0) is the current reading. */

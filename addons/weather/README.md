@@ -38,6 +38,10 @@ Saved choices override these defaults. With no saved choices the page is as abov
 | `show_wind` | `false` | The wind speed now in km/h, after "Feels like" (mph with `temperature_unit` `f`). |
 | `temperature_unit` | `c` | `f` shows degrees Fahrenheit for the temperature now, feels-like and the days' highs and lows, converted from the reading before rounding. |
 | `show_both_units` | `false` | The temperature now in the other unit too, at the start of the "Feels like" line ("22°C · Feels like 70°"). |
+| `live_background` | `false` | **Live background** in Weather settings: the weather drawn live behind the page in place of the gradient: the sky for dawn, day, dusk or night at the place (from its sunrise and sunset), fog, rain, thunderstorms, snow, sleet, hail and wind, with rain and snow moving with the wind. A WebView that loads only the files in `assets/live/` (network loads blocked) and runs only while the page is on screen. About 37 fps and 38 MB on a TCL BeyondTV2 (Android TV 9). |
+
+The live background's effects in `app/src/main/assets/live/effects/` are from
+[weather-effects](https://github.com/oneamitj/weather-effects), © Amit Joshi, MIT (the licence is beside them).
 
 ## Permissions
 
@@ -71,6 +75,9 @@ Hisense SmartTV 4K FFM (lushan, MediaTek MT9676), Google TV 12 / Android 12: cit
 the weather page, the card prompt, and the card shown in the launcher's dock.
 
 The options: Xiaomi TV (MiTV-MOOR2), Google TV 11, with `forecast_days` 7, `show_humidity` and `show_wind` on.
+
+The live background: TCL BeyondTV2, Android TV 9 (PPR1.180610.011): the switch on and off, kept across restarts,
+the page paused at Home.
 
 ## Maintainer
 

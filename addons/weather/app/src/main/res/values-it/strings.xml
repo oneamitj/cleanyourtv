@@ -66,4 +66,5 @@
     <string name="sky_showers">Rovesci</string>
     <string name="sky_snow_showers">Rovesci di neve</string>
     <string name="sky_thunderstorm">Temporale</string>
+    <string name="setting_live">Sfondo animato</string>
 </resources>

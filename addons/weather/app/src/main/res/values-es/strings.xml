@@ -26,6 +26,7 @@
     </plurals>
     <string name="setting_humidity">Mostrar humedad</string>
     <string name="setting_wind">Mostrar viento</string>
+    <string name="setting_live">Fondo animado</string>
     <string name="setting_reset">Restablecer ajustes del tiempo</string>
     <string name="setting_value">%1$s · %2$s</string>
     <string name="option_on">Sí</string>

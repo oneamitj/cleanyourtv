@@ -25,6 +25,7 @@
     </plurals>
     <string name="setting_humidity">Show humidity</string>
     <string name="setting_wind">Show wind</string>
+    <string name="setting_live">Live background</string>
     <string name="setting_reset">Reset weather settings</string>
     <string name="setting_value">%1$s · %2$s</string>
     <string name="option_on">On</string>

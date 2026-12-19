@@ -48,4 +48,5 @@
     <string name="sky_showers">Averses</string>
     <string name="sky_snow_showers">Averses de neige</string>
     <string name="sky_thunderstorm">Orage</string>
+    <string name="setting_live">Fond animé</string>
 </resources>

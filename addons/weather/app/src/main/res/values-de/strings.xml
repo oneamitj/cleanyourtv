@@ -20,6 +20,7 @@
     </plurals>
     <string name="setting_humidity">Luftfeuchte zeigen</string>
     <string name="setting_wind">Wind zeigen</string>
+    <string name="setting_live">Live-Hintergrund</string>
     <string name="setting_reset">Wetter-Einstellungen zurücksetzen</string>
     <string name="option_on">An</string>
     <string name="option_off">Aus</string>

@@ -79,4 +79,18 @@ public class ForecastTest {
         assertEquals(10, Forecast.mph(16));
         assertEquals(62, Forecast.mph(100));
     }
+
+    @Test
+    public void phaseFollowsSunriseAndSunset() {
+        String rise = "2026-12-19T06:48", set = "2026-12-19T17:12";
+        assertEquals("dawn", Forecast.phase("2026-12-19T06:15", rise, set, false));
+        assertEquals("dawn", Forecast.phase("2026-12-19T07:30", rise, set, true));
+        assertEquals("day", Forecast.phase("2026-12-19T12:00", rise, set, true));
+        assertEquals("dusk", Forecast.phase("2026-12-19T17:45", rise, set, false));
+        assertEquals("night", Forecast.phase("2026-12-19T20:45", rise, set, false));
+        assertEquals("night", Forecast.phase("2026-12-19T03:00", rise, set, false));
+        // A time it can't read: is_day decides.
+        assertEquals("night", Forecast.phase("", rise, set, false));
+        assertEquals("day", Forecast.phase("2026-12-19T12:00", "", set, true));
+    }
 }

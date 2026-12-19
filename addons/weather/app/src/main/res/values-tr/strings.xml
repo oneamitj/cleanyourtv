@@ -65,4 +65,5 @@
     <string name="sky_showers">Sağanak yağmur</string>
     <string name="sky_snow_showers">Sağanak kar</string>
     <string name="sky_thunderstorm">Gök gürültülü sağanak</string>
+    <string name="setting_live">Canlı arka plan</string>
 </resources>

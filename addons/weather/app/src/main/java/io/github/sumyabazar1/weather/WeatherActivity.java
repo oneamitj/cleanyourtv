@@ -14,6 +14,7 @@ import android.view.View;
 import android.view.inputmethod.EditorInfo;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -55,6 +56,9 @@ public final class WeatherActivity extends Activity {
     /** Degrees Fahrenheit (and mph), and the other unit on the "Feels like" line. */
     private boolean fahrenheit;
     private boolean bothUnits;
+    /** The weather drawn live behind the page (Weather settings), instead of the plain gradient. */
+    private boolean liveBackground;
+    private LiveBackground live;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -64,6 +68,8 @@ public final class WeatherActivity extends Activity {
         options = getSharedPreferences("options", MODE_PRIVATE);
         readOptions();
         root = findViewById(R.id.root);
+        live = new LiveBackground((FrameLayout) root);
+        applyLive();
         content = findViewById(R.id.content);
         message = findViewById(R.id.message);
         View changeCity = findViewById(R.id.changeCity);
@@ -80,6 +86,7 @@ public final class WeatherActivity extends Activity {
     protected void onResume() {
         super.onResume();
         resumed = true;
+        live.resume();
         if (place.contains("name")) refresh();
     }
 
@@ -90,11 +97,13 @@ public final class WeatherActivity extends Activity {
         requestId++;
         searchId++;
         main.removeCallbacks(tick);   // nothing runs while the page is not on screen
+        live.pause();                 // nor the live background
     }
 
     @Override
     protected void onDestroy() {
         super.onDestroy();
+        live.stop();
         io.shutdownNow();
     }
 
@@ -128,7 +137,8 @@ public final class WeatherActivity extends Activity {
 
     private void show(Forecast.Report r) {
         shown = true;
-        root.setBackground(Forecast.backdrop(r.code, r.day));
+        if (live.isOn()) live.show(r);
+        else root.setBackground(Forecast.backdrop(r.code, r.day));
         ((TextView) findViewById(R.id.place)).setText(place.getString("name", ""));
         ((TextView) findViewById(R.id.temp)).setText(Forecast.degrees(r.tempC, fahrenheit) + "°");
         ((TextView) findViewById(R.id.sky)).setText(Forecast.sky(r.code, r.day));
@@ -203,6 +213,12 @@ public final class WeatherActivity extends Activity {
         showWind = options.getBoolean("show_wind", getResources().getBoolean(R.bool.show_wind));
         fahrenheit = options.getBoolean("fahrenheit", "f".equalsIgnoreCase(getString(R.string.temperature_unit).trim()));
         bothUnits = options.getBoolean("show_both_units", getResources().getBoolean(R.bool.show_both_units));
+        liveBackground = options.getBoolean("live_background", getResources().getBoolean(R.bool.live_background));
+    }
+
+    private void applyLive() {
+        if (liveBackground) live.start();
+        else live.stop();
     }
 
     private String optionRow(int label, boolean enabled) {
@@ -218,6 +234,7 @@ public final class WeatherActivity extends Activity {
                         dayCount(forecastDays)),
                 optionRow(R.string.setting_humidity, showHumidity),
                 optionRow(R.string.setting_wind, showWind),
+                optionRow(R.string.setting_live, liveBackground),
                 getString(R.string.setting_reset)
         };
     }
@@ -239,6 +256,7 @@ public final class WeatherActivity extends Activity {
                 .create();
         Runnable changed = () -> {
             readOptions();
+            applyLive();
             rows.setNotifyOnChange(false);
             rows.clear();
             rows.addAll(optionRows());
@@ -275,7 +293,8 @@ public final class WeatherActivity extends Activity {
                 if (position == 1) options.edit().putBoolean("show_both_units", !bothUnits).apply();
                 if (position == 3) options.edit().putBoolean("show_humidity", !showHumidity).apply();
                 if (position == 4) options.edit().putBoolean("show_wind", !showWind).apply();
-                if (position == 5) options.edit().clear().apply(); // Never clears the chosen city.
+                if (position == 5) options.edit().putBoolean("live_background", !liveBackground).apply();
+                if (position == 6) options.edit().clear().apply(); // Never clears the chosen city.
                 changed.run();
             }
         });
