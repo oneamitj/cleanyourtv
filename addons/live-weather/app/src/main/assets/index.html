@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Weather</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage"></div>
+<div id="scrim"></div>
+
+<header>
+  <div id="place"></div>
+  <div id="clock"><span id="time">--:--</span><span id="date"></span></div>
+</header>
+
+<main>
+  <div id="now">
+    <div id="temp">--°</div>
+    <div id="cond">Loading the weather</div>
+    <div id="details"></div>
+  </div>
+  <div id="days"></div>
+</main>
+
+<div id="status"></div>
+<div id="preview"></div>
+
+<script src="effects/sky.js"></script>
+<script src="effects/rain.js"></script>
+<script src="effects/snow.js"></script>
+<script src="effects/fog.js"></script>
+<script src="effects/hail.js"></script>
+<script src="effects/wind.js"></script>
+<script src="effects/sleet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

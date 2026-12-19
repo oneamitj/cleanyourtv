@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Live Weather</string>
+    <string name="change_city">Change city</string>
+    <string name="units_row">Temperature units · %1$s</string>
+    <string name="unit_c">Celsius (°C)</string>
+    <string name="unit_f">Fahrenheit (°F)</string>
+    <string name="done">Done</string>
+    <string name="pick_title">Your city</string>
+    <string name="pick_which">Which city?</string>
+    <string name="pick_hint">City name</string>
+    <string name="search">Search</string>
+    <string name="offline">No connection to Open-Meteo. Try again in a moment.</string>
+    <string name="none_found">No city called “%1$s”. Try another spelling.</string>
+</resources>
